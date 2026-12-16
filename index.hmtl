@@ -75,7 +75,7 @@ margin-top:30px;
 <body>
 
 <header>
-<img class="logo" src="file_0000000057e082a7bb5a66f169baaeaa.png" alt="Meme World Logo">
+<img class="logo" src="meme-logo.png" alt="Meme World Logo">
 <h1>MEME WORLD</h1>
 <nav>
 <a href="#">Home</a>
