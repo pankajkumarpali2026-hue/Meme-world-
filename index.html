@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meme World - Play & Enjoy</title>
+<link rel="icon" type="image/png" href="file_0000000057e082a7bb5a66f169baaeaa.png">
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#10051f;
+color:white;
+text-align:center;
+}
+header{
+background:#210d38;
+padding:15px;
+border-bottom:2px solid #a855f7;
+}
+.logo{
+width:150px;
+height:120px;
+object-fit:contain;
+}
+h1{color:#ffcc33;font-size:34px}
+nav a{
+color:white;
+margin:10px;
+text-decoration:none;
+font-weight:bold;
+}
+.hero{padding:35px 15px}
+.hero h2{font-size:30px;color:#e879f9}
+.hero p{color:#ddd}
+.games{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:18px;
+padding:20px;
+}
+.card{
+background:#281342;
+padding:20px;
+border-radius:15px;
+width:280px;
+border:1px solid #a855f7;
+}
+.card h3{color:#ffcc33}
+button{
+background:#ffcc33;
+color:#180c25;
+border:0;
+padding:12px 22px;
+border-radius:25px;
+font-weight:bold;
+cursor:pointer;
+}
+button:disabled{opacity:.5}
+#gamebox{
+padding:20px;
+margin:20px auto;
+max-width:500px;
+background:#281342;
+border-radius:15px;
+}
+footer{
+background:#210d38;
+padding:20px;
+margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+<header>
+<img class="logo" src="file_0000000057e082a7bb5a66f169baaeaa.png" alt="Meme World Logo">
+<h1>MEME WORLD</h1>
+<nav>
+<a href="#">Home</a>
+<a href="#games">Games</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<section class="hero">
+<h2>Welcome to Meme World! 🎮</h2>
+<p>Play Games, Laugh Hard & Enjoy!</p>
+</section>
+
+<h2 id="games">🔥 Popular Games 🔥</h2>
+
+<section class="games">
+<div class="card">
+<h3>😂 Meme Quiz</h3>
+<p>Test your meme knowledge!</p>
+<button onclick="quiz()">Play Now</button>
+</div>
+
+<div class="card">
+<h3>⚡ Click Challenge</h3>
+<p>Click as fast as you can!</p>
+<button onclick="clickGame()">Play Now</button>
+</div>
+
+<div class="card">
+<h3>🤔 Funny Riddle</h3>
+<p>Solve funny riddles!</p>
+<button onclick="riddle()">Play Now</button>
+</div>
+</section>
+
+<div id="gamebox">
+<h2>🎮 Game Zone</h2>
+<p>Choose your game and have fun!</p>
+</div>
+
+<section id="about">
+<h2>About Meme World</h2>
+<p>Your fun gaming world. Play, laugh and enjoy!</p>
+</section>
+
+<footer>
+<p>© 2026 Meme World | All Rights Reserved</p>
+</footer>
+
+<script>
+function quiz(){
+document.getElementById("gamebox").innerHTML=
+"<h2>Meme Quiz 😂</h2><p>What does LOL mean?</p>"+
+"<button onclick='alert(\"Correct! 🎉\")'>Laugh Out Loud</button> "+
+"<button onclick='alert(\"Try Again!\")'>Lots Of Love</button>";
+}
+
+function clickGame(){
+let count=0;
+document.getElementById("gamebox").innerHTML=
+"<h2>Click Challenge ⚡</h2><p>Click as many times as possible!</p>"+
+"<h2 id='score'>0</h2>"+
+"<button id='clicker'>CLICK ME!</button><p id='timer'>10 seconds</p>";
+
+let btn=document.getElementById("clicker");
+btn.onclick=()=>{
+count++;
+document.getElementById("score").innerText=count;
+};
+
+let time=10;
+let timer=setInterval(()=>{
+time--;
+document.getElementById("timer").innerText=time+" seconds";
+if(time<=0){
+clearInterval(timer);
+btn.disabled=true;
+document.getElementById("timer").innerText="Game Over! Score: "+count;
+}
+},1000);
+}
+
+function riddle(){
+document.getElementById("gamebox").innerHTML=
+"<h2>Funny Riddle 🤔</h2>"+
+"<p>What has hands but cannot clap?</p>"+
+"<button onclick='alert(\"Correct Answer: Clock ⏰\")'>Clock</button> "+
+"<button onclick='alert(\"Try Again!\")'>Monkey</button>";
+}
+</script>
+</body>
+</html>
